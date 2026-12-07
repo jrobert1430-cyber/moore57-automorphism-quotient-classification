@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Uniqueness of Heis(F5) : C3 at Order 375, Complete 1582-Matrix Quotient Classification, and Automorphism Obstructions for the 57-Regular Moore Graph},
+  pdfauthor={Josh Roberts}
+}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+\emergencystretch=1.5em
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Heis}{\operatorname{Heis}}
+\newcommand{\HoSi}{\operatorname{HoSi}}
+\newcommand{\code}[1]{{\normalfont\ttfamily\small\def\_{\textunderscore\penalty100\hskip0pt\relax}#1}}
+\newcommand{\cpath}[1]{{\normalfont\small\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Uniqueness of \texorpdfstring{$\Heis(\F_5) \rtimes C_3$}{Heis(F5) : C3} at Record Order 375, Complete 1,582-Matrix Quotient Classification, and Automorphism Obstructions for the 57-Regular Moore Graph}}
+\author{Josh Roberts}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Gamma = \mathrm{srg}(3250, 57, 0, 1)$ be a hypothetical $57$-regular Moore graph of diameter $2$. Building on Ma\v{c}aj and \v{S}ir\'a\v{n} (2010, $|\Aut(\Gamma)| \le 375$) and Ishida (2026, \code{arXiv:2606.29183}, proving $|\Aut(\Gamma)|$ is odd), we establish five exact-arithmetic structural obstructions for $\Aut(\Gamma)$: (1)~a universal Rayleigh-quotient bound $a_1(g) \le 500$ for every $g \in \Aut(\Gamma)$ of order $\ge 3$ ($\chi_1(h) \in [-1, 44]$ for order-$5$ $h$) and an odd abelian semiregular bound $n \le 81$ ($n \in \{1, 5, 13, 25\}$); (2)~unconditional elimination of $C_{125}$ and $C_{25} \times C_5$ (both free and non-free actions); (3)~complete elimination of $6$ of the $7$ groups of order $375$ (all $5$ direct products $P \times C_3$ and $G_6 = (C_5^2 \rtimes C_3) \times C_5$), proving that if $|\Aut(\Gamma)| = 375$ then $\Aut(\Gamma) \cong \Heis(\F_5) \rtimes C_3$ uniquely; (4)~exact Weil-representation pinning and Rank-$2$ Schur-complement enumeration of all $1{,}582$ canonical isomorphism classes of $10 \times 10$ quotient matrices $Q_G$ for free-$P$ actions of $\Heis(\F_5) \rtimes C_3$ ($q_{01} \in \{1, 4, 7\}$: $479, 751, 352$); and (5)~elimination of $11$ odd cyclic groups ($C_{33}$ through $C_{247}$), ruling out all groups of $12$ composite odd orders up to $325$, plus a $5$-line Galois-invariance proof that any $C_{55} = C_5 \times C_{11} \le \Aut(\Gamma)$ fixes the $C_{11}$-pentagon pointwise.
+
+\medskip
+\noindent\textbf{MSC 2020:} 05E30 (Primary); 05C25, 20B25 (Secondary).\\
+\noindent\textbf{Keywords:} Moore graph, Hoffman--Singleton, strongly regular graph, automorphism group, Heisenberg group, quotient matrix.
+\end{abstract}
+
+\section{Introduction}
+
+Hoffman and Singleton~\cite{hoffman1960moore} showed that a Moore graph of diameter $2$ and degree $d$ can exist only for $d \in \{2, 3, 7, 57\}$, with unique realizations for $d = 2, 3, 7$ ($C_5$, Petersen, and Hoffman--Singleton $\HoSi$ on $50$ vertices). Existence of the $57$-regular Moore graph $\Gamma = \mathrm{srg}(3250, 57, 0, 1)$, whose adjacency spectrum is $\{57^1, 7^{1729}, (-8)^{1520}\}$, remains open.
+
+Following Aschbacher~\cite{aschnach1971moore} and Higman~\cite{higman2003}, Ma\v{c}aj and \v{S}ir\'a\v{n}~\cite{macaj2010search} proved that $\Aut(\Gamma)$ is solvable with $|\Aut(\Gamma)| \le 375$, while noting ``hundreds of matrices'' for order-$375$ actions that their quotient criterion could not exclude. Recently, Ishida~\cite{ishida2026noinvolutions} proved via Brauer-quotient trace-rank identities that $\Gamma$ admits no involutions, so $|\Aut(\Gamma)|$ is odd, and derived sharp constraints on $a_1(g)$ for odd primes $p \in \{7, 11, 13, 19\}$. Here we close $6$ of the $7$ isomorphism classes of order $375$, enumerate all $1{,}582$ canonical $10 \times 10$ quotient matrices for the unique surviving group $\Heis(\F_5) \rtimes C_3$, and eliminate $C_{125}$, $C_{25} \times C_5$, and $11$ odd cyclic groups using exact integer, cyclotomic, and SMT arithmetic.
+
+\section{Universal Spectral Bound and Elimination of \texorpdfstring{$C_{125}$}{C\_125} and \texorpdfstring{$C_{25} \times C_5$}{C\_25 x C\_5}}
+
+For $g \in \Aut(\Gamma)$, let $a_0(g) = |\Fix(g)|$, $a_1(g) = |\{v \in V : v \sim g(v)\}|$, and $\chi_1(g) = \Tr(P_g|_{V_7})$. Because $\Gamma$ has eigenvalues $57, 7, -8$, trace evaluation on $A$ and $I$ gives $15\chi_1(g) = 8 a_0(g) + a_1(g) - 65$.
+
+\begin{theorem}[Spectral and Semiregular Bounds]
+\label{thm:rayleigh}
+Let $\Gamma = \mathrm{srg}(3250, 57, 0, 1)$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item For every $g \in \Aut(\Gamma)$ of order $m \ge 3$, $X_1(g) = \{v \in V : v \sim g(v)\}$ induces an exact $2$-regular subgraph of $\Gamma$, whence $a_1(g) \le 500$. In particular, every order-$5$ automorphism $h$ satisfies $\chi_1(h) \in [-1, 44]$.
+  \item Every abelian subgroup $A \le \Aut(\Gamma)$ of odd order $n$ acting freely on $\Gamma$ satisfies $n(n - 1) \le 6500$, hence $n \le 81$ and $n \in \{1, 5, 13, 25\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Each $u \in X_1(g)$ is adjacent to $g(u)$ and $g^{-1}(u)$ in $X_1(g)$ (distinct since $m \ge 3$). Any third neighbor $v \in X_1(g)$ yields either a triangle (if $v = g^{\pm 2}(u)$) or the $4$-cycle $u - v - g(v) - g(u) - u$, contradicting girth~$5$. Applying the Rayleigh quotient on $\mathbf{1}^\perp$ ($\lambda_{\min} = -8$) to $f = \mathbf{1}_{X_1(g)} - \frac{a_1(g)}{3250}\mathbf{1}$ gives
+\[
+2 a_1(g) - \frac{57 a_1(g)^2}{3250} \;\ge\; -8 a_1(g)\!\left(1 - \frac{a_1(g)}{3250}\right) \implies \frac{65}{3250} a_1(g) \le 10 \implies a_1(g) \le 500.
+\]
+For order~$5$, $a_0(h) \in \{0, 5, 50\}$ and $a_1(h) \le 500$ give $\chi_1(h) = (8a_0 + a_1 - 65)/15 \in [-1, 44]$.
+
+(2)~Each $A$-orbit ($3250/n$ orbits) is a girth-$5$ Cayley graph $\mathrm{Cay}(A, S_i)$ on an odd-order abelian group, so $|S_i| \le 2$ (two distinct inverse pairs $\{a, a^{-1}\}, \{b, b^{-1}\}$ create the $4$-cycle $0 - a - (a+b) - b - 0$). Every $g \in A \setminus \{1\}$ has $a_0(g) = 0 \implies a_1(g) \equiv 5 \pmod{15} \implies a_1(g) > 0$, so every non-identity element lies in at least one $S_i$. Thus $n - 1 \le 2 \cdot (3250/n)$, giving $n \le 81$; combining with $n \mid 3250$ and elimination of $C_{65}$ (Theorem~\ref{thm:cyclic}) leaves $n \in \{1, 5, 13, 25\}$.
+\end{proof}
+
+\begin{theorem}[Unconditional Elimination of $C_{125}$ and $C_{25} \times C_5$]
+\label{thm:125}
+No subgroup isomorphic to $C_{125}$ or $C_{25} \times C_5$ acts faithfully on $\Gamma$ (freely or non-freely).
+\end{theorem}
+
+\begin{proof}
+For $C_{125} = \langle g \rangle$, the primitive character multiplicity on $V_7$ is $(1729 - \chi_1(g^{25}))/125 \in \Z$, forcing $\chi_1(g^{25}) \equiv 104 \pmod{125}$, impossible since $\chi_1(g^{25}) \in [-1, 44]$ by Theorem~\ref{thm:rayleigh}(1).
+
+For $P = C_{25} \times C_5 = \langle a, b \rangle$ with $z_0 = a^5$, both $\Syl_5(\Aut(C_5)) \cong C_5$ and $\Syl_5(\Aut(\HoSi)) \cong \Heis(\F_5)$ have exponent~$5$ (verified explicitly on $\HoSi$ in \cpath{verify.py}). Since $P$ is abelian, $P$ stabilizes $\Fix(g)$ for every $g \in P \setminus \{1\}$, so the $5$-th power $z_0$ fixes $\Fix(g)$ pointwise, i.e.\ $\Fix(g) \subseteq \Fix(z_0)$. If $\Fix(z_0) = \emptyset$, $P$ acts freely (killed by Theorem~\ref{thm:rayleigh}(2)); if $\Fix(z_0) = C_5$, $\ker(P \to \Aut(C_5))$ (order~$25$) acts freely on the $55$ neighbors of $u \in C_5$ outside $C_5$, impossible since $25 \nmid 55$; if $\Fix(z_0) = \HoSi$, $P$ acts freely on $V \setminus \HoSi$ of size $3200$, impossible since $125 \nmid 3200$.
+\end{proof}
+
+\section{Uniqueness of \texorpdfstring{$\Heis(\F_5) \rtimes C_3$}{Heis(F5) : C3} at Order 375 and Complete 1,582-Matrix Quotient Classification}
+
+Every group $G$ of order $375 = 3 \cdot 5^3$ has a unique normal Sylow $5$-subgroup $P$ ($n_5 = 1$), yielding seven isomorphism types: five direct products $P \times C_3$, plus $G_6 = (C_5^2 \rtimes C_3) \times C_5$ and $G_7 = \Heis(\F_5) \rtimes C_3$.
+
+\begin{theorem}[Uniqueness at Record Order $375$]
+\label{thm:375}
+Every direct product $P \times C_3$ and the group $G_6 = (C_5^2 \rtimes C_3) \times C_5$ are impossible as subgroups of $\Aut(\Gamma)$. Consequently, if $|\Aut(\Gamma)| = 375$, then $\Aut(\Gamma) \cong \Heis(\F_5) \rtimes C_3$ uniquely.
+\end{theorem}
+
+\begin{proof}[Proof summary (all finite cases certified in \cpath{verify.py})]
+Any order-$3$ element $c \in G$ fixes a Petersen graph $F_c$ ($a_0 = 10, a_1 = 0$). No order-$5$ element commuting with $c$ can fix $F_c$ pointwise (else it fixes a $\HoSi$ subgraph $H \supseteq F_c$, impossible since $50 \equiv 2 \pmod 3$ while $10 \equiv 1 \pmod 3$), so $\ker(C_G(c) \to \Aut(F_c) \cong S_5) = \langle c \rangle$ and $|C_G(c)| \mid 15$, eliminating all five direct products $P \times C_3$.
+
+For $G_6 = (C_5^2 \rtimes C_3) \times C_5$, $Z(G_6) = \langle z \rangle$ commutes with $c$ and acts freely. Direct construction of $\Syl_5(\Aut(\HoSi)) \cong \Heis(\F_5)$ classifies all six $C_5^2 \le \Aut(\HoSi)$ into $4$ Type-I subgroups (orbits $[25, 25]$, all $24$ elements free, $1$ active cyclic subgroup with $a_1 = 25$) and $2$ Type-II subgroups (orbits $[25, 5, 5, 5, 5, 5]$). No order-$25$ subgroup of $P = C_5^3$ can fix a $\HoSi$ pointwise (character integrality + $C_3$-symmetry). Burnside's lemma leaves four $(n_H, n_C, n_0)$ profiles for the $31$ cyclic subgroups of $C_5^3$: $(0, 0, 31)$ is killed by Theorem~\ref{thm:rayleigh}(2); $(6, 15, 10)$ requires $n_H + n_C \ge 26 > 21$; $(30, 0, 1)$ forces either $29 \cdot 50 = 1450 > 700 = |D_2(H_1)|$ (Type I) or $a_1(z) = 1625 > 500$ (Type II); and $(15, 0, 16)$ forces $15$ pairwise disjoint Type-I $\HoSi$ subgraphs exhausting all $14 \cdot 50 = 700$ vertices of $D_2(H_i)$ for each $i$, whose $4$-cycle-free orbit constraints on the remaining $20$ regular orbits are certified \code{UNSAT} ($0$ solutions) by both Z3 and independent exhaustive search in \cpath{verify.py}.
+\end{proof}
+
+\begin{theorem}[Exact Classification of All $1{,}582$ Quotient Matrices for Free-$P$ $\Heis(\F_5) \rtimes C_3$]
+\label{thm:qg}
+For $G_7 = \Heis(\F_5) \rtimes C_3$ acting with free $P = \Heis(\F_5)$ ($2$ orbits of size $125$ and $8$ regular orbits of size $375$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Exact backtracking proves no non-central pair in $\Heis(\F_5)$ is $4$-cycle-compatible with a central pair (fixing $(Q_G)_{00} = (Q_G)_{11} = 2$) and the maximum girth-$5$ Cayley degree on $\Heis(\F_5)$ is $8$.
+  \item Exact construction of the $5$-dimensional Schr\"odinger--Weil representations over $\Q(\zeta_5)$ ($\Tr(c) \in \{-1, -\omega, -\omega^2\}$) pins down a unique character parameter tuple ($a_1(z) = 125$, $a_1(A) = a_1(B) = 50$, $a_1(cz) = 80$, $m_{\mathrm{triv}} = 5$, $m_\omega = 4$, $m_{3A} = m_{3B} = 14$, $m_{5,0} = m_{5,1} = 23$, $\Tr(Q_G) = 60$).
+  \item Taking the Rank-$2$ Schur complement of the top-left $2 \times 2$ block of the rank-$4$ projection $G_{-8} = 7 I_{10} - \widetilde{Q}_G + \frac{25}{13}v_0 v_0^T$ and exhaustively enumerating all $350$ canonical $(q_{01}, \mathbf{x}, \mathbf{y})$ vectors yields $3{,}513$ raw solutions collapsing to \textbf{exactly $1{,}582$ isomorphism classes} of $10 \times 10$ quotient matrices $Q_G$ ($q_{01} = 1$: $479$; $q_{01} = 4$: $751$; $q_{01} = 7$: $352$), archived in \cpath{qg_375_unique.json} and exact-checked against $Q_G^2 + Q_G - 56 I_{10} = \mathbf{1}\mathbf{s}^T$.
+\end{enumerate}
+\end{theorem}
+
+\section{Elimination of 11 Odd Cyclic Groups and the \texorpdfstring{$C_{55}$}{C\_55} Rigid Fixed-Pentagon Theorem}
+
+\begin{theorem}[Cyclic Obstructions and $C_{55}$ Fixed-Pentagon Rigidity]
+\label{thm:cyclic}
+Combining Ishida's~\cite{ishida2026noinvolutions} prime trace-rank constraints with Theorem~\ref{thm:rayleigh}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item None of the $11$ odd cyclic groups $C_{33}, C_{39}, C_{57}, C_{65}, C_{77}, C_{91}, C_{95}, C_{133}, C_{143}, C_{209}, C_{247}$ acts faithfully on $\Gamma$. By Sylow normality, no group of order $33, 65, 77, 91, 95, 133, 143, 165, 195, 209, 247,$ or $325$ acts faithfully on $\Gamma$.
+  \item If $C_{55} = C_5 \times C_{11} = \langle x \rangle \times \langle y \rangle \le \Aut(\Gamma)$, then $x$ cannot rotate the $C_{11}$-fixed pentagon $F = \Fix(y)$: rotating $F$ forces $x$ to act freely on $V \setminus F$ ($50 \equiv 6 \pmod{11} > 5$), yielding $a_1(xy) \equiv 5 \pmod{55}$ while $a_1((xy)^2) \equiv 0 \pmod{55}$, contradicting $\Q$-Galois invariance $a_1(xy) = a_1((xy)^2)$. Hence $\Fix(x) = \Fix(y) = F = C_5$ with unique parameters $(a_1(x), a_1(y), a_1(xy)) = (385, 55, 55)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Explicit Boundaries, Reproducibility, and AI-Assistance Disclosure}
+
+\paragraph{Explicit Boundary.}
+This paper narrows $|\Aut(\Gamma)| = 375$ to the single group $\Heis(\F_5) \rtimes C_3$ and classifies all $1{,}582$ free-$P$ $10 \times 10$ quotient matrices, but does \emph{not} prove $|\Aut(\Gamma)| < 375$ or settle the existence of $\Gamma$. Lowering $|\Aut(\Gamma)| < 375$ requires deciding liftability of the $1{,}582$ $Q_G$ matrices to $8 \times 8$ Hermitian Eisenstein matrices $Q_\omega$ (an exact solver task) and closing the two remaining non-free-$P$ branches (`(50, 0)` and `(50, 50)`).
+
+\paragraph{Reproducibility.}
+All verification scripts and the complete $1{,}582$-matrix catalog \cpath{qg_375_unique.json} are publicly archived at \url{https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification}. Running \code{python3 verify.py} (Python~3 + SymPy + \code{z3-solver}, runtime $\approx 4$\,s, zero floating-point arithmetic) independently verifies Theorems~\ref{thm:rayleigh}--\ref{thm:cyclic} and every one of the $1{,}582$ quotient matrices.
+
+\paragraph{AI-Assistance Disclosure.}
+In preparing this research note, exact verification code, and quotient-matrix dataset, the author used custom locally trained reasoning models and an automated verification harness developed by the author, alongside general-purpose large language model assistants (Gemini and Claude), to assist with literature cross-checking, representation-theoretic calculations, and exact verification scripting. Every algebraic proof, Z3 UNSAT audit, Weil-representation trace, and quotient matrix in \cpath{qg_375_unique.json} is deterministically verified by \cpath{verify.py}; no LLM or external service is required to verify any result.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,28 @@
+\begin{thebibliography}{1}
+
+\bibitem{aschnach1971moore}
+Michael Aschbacher.
+\newblock The nonexistence of rank three permutation groups of degree 3250 and subdegree 57.
+\newblock {\em Journal of Algebra}, 19(4):538--540, 1971.
+
+\bibitem{higman2003}
+Graham Higman.
+\newblock Strongly regular designs and coherent configurations of type {$[3\; 2; 3]$}.
+\newblock {\em European Journal of Combinatorics}, 9(4):411--422, 1988.
+
+\bibitem{hoffman1960moore}
+Alan~J. Hoffman and Robert~R. Singleton.
+\newblock On {Moore} graphs with diameters 2 and 3.
+\newblock {\em IBM Journal of Research and Development}, 4(5):497--504, 1960.
+
+\bibitem{ishida2026noinvolutions}
+Yawara Ishida.
+\newblock No involutions in the missing {Moore} graph.
+\newblock arXiv:2606.29183, 2026.
+
+\bibitem{macaj2010search}
+Martin Ma{\v{c}}aj and Jozef {\v{S}}ir{\'a}{\v{n}}.
+\newblock Search for properties of the missing {Moore} graph.
+\newblock {\em Linear Algebra and its Applications}, 432(9):2381--2398, 2010.
+
+\end{thebibliography}

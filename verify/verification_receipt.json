@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification",
+  "status": "PASS",
+  "verified_utc": "2026-12-07T23:09:40Z",
+  "checks": {
+    "theorem_1_rayleigh_and_semiregular": "PASS (a_1(g) <= 500; odd abelian free n in {1, 5, 13, 25})",
+    "theorem_2_c125_and_c25x5": "PASS (free and non-free eliminated)",
+    "theorem_3_order_375_uniqueness": "PASS (6 of 7 groups eliminated; G6 (15,0,16) UNSAT in Z3 + exhaustive search)",
+    "theorem_4_qg_catalog": {
+      "unique_canonical_matrices": 1582,
+      "by_q01": {"1": 479, "4": 751, "7": 352},
+      "exact_matrix_equation_verified": true
+    },
+    "theorem_5_cyclic_and_c55": "PASS (11 odd cyclic groups eliminated; C_55 forced to fix C_5 pointwise)"
+  }
+}

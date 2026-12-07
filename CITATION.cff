@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Uniqueness of Heis(F_5) x| C_3 at Record Order 375, Complete 1,582-Matrix Quotient Classification, and Automorphism Obstructions for the 57-Regular Moore Graph"
+message: "If you use this manuscript, exact verification suite, or 1,582-matrix quotient catalog, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-07"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+authors:
+  - given-names: Josh
+    family-names: Roberts
+repository-code: "https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification"
+keywords:
+  - "57-regular Moore graph"
+  - "srg(3250, 57, 0, 1)"
+  - "automorphism group"
+  - "Heisenberg group"
+  - "quotient matrix classification"
+abstract: "Exact-arithmetic automorphism obstructions for the missing 57-regular Moore graph srg(3250, 57, 0, 1): universal bound a_1(g) <= 500, unconditional elimination of C_125 and C_25 x C_5, elimination of 6 of 7 groups of order 375 proving uniqueness of Heis(F_5) x| C_3, complete Rank-2 Schur-complement catalog of all 1,582 canonical 10x10 quotient matrices, elimination of 11 odd cyclic groups, and the C_55 Rigid Fixed-Pentagon Theorem."
