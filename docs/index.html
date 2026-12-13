@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>57-Regular Moore Graph — Order-375 Uniqueness &amp; 1,582-Matrix Quotient Classification</title>
+  <meta name="description" content="Exact-arithmetic automorphism obstructions for srg(3250, 57, 0, 1): uniqueness of Heis(F5) : C3 at order 375, complete 1,582-matrix quotient catalog, and cyclic/abelian eliminations.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 3.3vw, 2.2rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.cyan { color: var(--accent); }
+    .stat .v.violet { color: var(--violet); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Exact-Arithmetic Graph Theory · math.CO</div>
+  <h1>Automorphism Obstructions &amp; 1,582-Matrix Quotient Classification for <code>srg(3250, 57, 0, 1)</code></h1>
+  <p class="lead">Zero-float exact verification narrowing order-375 symmetries of the missing 57-regular Moore graph uniquely to <code>Heis(F₅) ⋊ C₃</code>, enumerating all 1,582 canonical quotient matrices, and eliminating <code>C₁₂₅</code>, <code>C₂₅ × C₅</code>, and 11 odd cyclic groups.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification/blob/main/verify.py">verify.py</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification/blob/main/qg_375_unique.json">qg_375_unique.json</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification/blob/main/paper/main.pdf">Manuscript PDF</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification/blob/main/verify/verification_receipt.json">Verification Receipt</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Building on Mačaj–Širáň (2010, <code>|Aut(Γ)| ≤ 375</code>) and Ishida (2026, <code>arXiv:2606.29183</code>, <code>|Aut(Γ)|</code> odd), we prove in 100% exact arithmetic (Python <code>int</code>, <code>Fraction</code>, SymPy cyclotomic rings <code>Q(ζ₅)</code>, and Z3) that <strong>6 of the 7</strong> groups of order 375 are impossible, forcing any order-375 symmetry group to be <strong><code>Heis(F₅) ⋊ C₃</code></strong> uniquely. For its free-<code>P</code> action, we exhaustively classify all <strong>1,582</strong> canonical <code>10 × 10</code> quotient matrices <code>Q_G</code>, while also eliminating <code>C₁₂₅</code>, <code>C₂₅ × C₅</code>, and <strong>11</strong> odd cyclic groups (12 composite odd orders <code>≤ 325</code>).
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Universal Spectral Bound</div>
+      <div class="v cyan">a₁(g) ≤ 500</div>
+      <div class="s">ord(g) ≥ 3 · χ₁(h) ∈ [−1, 44]</div>
+    </div>
+    <div class="stat">
+      <div class="k">Order-375 Groups</div>
+      <div class="v good">6 / 7 killed</div>
+      <div class="s">Heis(F₅) ⋊ C₃ unique survivor</div>
+    </div>
+    <div class="stat">
+      <div class="k">Canonical Q_G Catalog</div>
+      <div class="v violet">1,582 matrices</div>
+      <div class="s">q₀₁ ∈ {1, 4, 7}: 479 · 751 · 352</div>
+    </div>
+    <div class="stat">
+      <div class="k">Cyclic Eliminations</div>
+      <div class="v bad">11 killed</div>
+      <div class="s">12 odd orders ≤ 325 · C₅₅ fixes C₅</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Overview of automorphism obstructions and 1,582-matrix quotient classification for srg(3250, 57, 0, 1)">
+    <figcaption>Summary of Theorems 1–5 verified deterministically by <code>verify.py</code>: order-375 group elimination (top left), distribution of the 1,582 canonical <code>10 × 10</code> quotient matrices across <code>q₀₁ ∈ {1, 4, 7}</code> (top right), spectral and order-125 bounds (bottom left), and 11 eliminated cyclic groups plus <code>C₅₅</code> fixed-pentagon rigidity (bottom right).</figcaption>
+  </figure>
+
+  <h2>1. Order-375 Uniqueness (Theorem 3)</h2>
+  <p>Every group <code>G</code> of order <code>375 = 3 · 5³</code> has a unique normal Sylow 5-subgroup <code>P</code> (<code>n₅ = 1</code>), giving exactly 7 isomorphism classes:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Group Family</th>
+        <th>Count</th>
+        <th>Obstruction / Mechanism</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>5 direct products <code>P × C₃</code></strong></td>
+        <td class="num">5</td>
+        <td>Order-3 element <code>c</code> fixes Petersen <code>F_c</code> (<code>a₀=10, a₁=0</code>); no order-5 element commutes and fixes <code>F_c</code>, so <code>|C_G(c)| ∣ 15</code>.</td>
+        <td class="pill-bad">Eliminated</td>
+      </tr>
+      <tr>
+        <td><strong><code>G₆ = (C₅² ⋊ C₃) × C₅</code></strong></td>
+        <td class="num">1</td>
+        <td>All 5 Burnside / Type-I &amp; Type-II subcases eliminated; <code>(15, 0, 16)</code> certified <code>0</code> solutions by Z3 <code>UNSAT</code> + exhaustive search.</td>
+        <td class="pill-bad">Eliminated</td>
+      </tr>
+      <tr>
+        <td><strong><code>G₇ = Heis(F₅) ⋊ C₃</code></strong></td>
+        <td class="num">1</td>
+        <td>Survives with free-<code>P</code> action (2 orbits of size 125 + 8 regular orbits of size 375) plus 2 non-free-<code>P</code> branches.</td>
+        <td class="pill-good">Unique survivor</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Complete 1,582-Matrix Quotient Catalog (Theorem 4)</h2>
+  <p>For free-<code>P</code> <code>Heis(F₅) ⋊ C₃</code>, exact backtracking caps the girth-5 Cayley degree on <code>Heis(F₅)</code> at <code>8</code>, and the 5-dimensional Schrödinger–Weil representations over <code>Q(ζ₅)</code> (<code>Tr(c) ∈ {−1, −ω, −ω²}</code>) pin down a unique character tuple (<code>a₁(z)=125</code>, <code>a₁(A)=a₁(B)=50</code>, <code>a₁(cz)=80</code>, <code>m_triv=5</code>, <code>m_ω=4</code>, <code>m_3A=m_3B=14</code>, <code>m_5,0=m_5,1=23</code>, <code>Tr(Q_G)=60</code>). Rank-2 Schur-complement enumeration over <code>350</code> canonical vectors yields <code>3,513</code> raw solutions collapsing to <strong>1,582</strong> unique isomorphism classes in <code>qg_375_unique.json</code>, each exact-checked against <code>Q_G² + Q_G − 56 I₁₀ = 1 sᵀ</code>:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Parameter <code>q₀₁</code></th>
+        <th class="num">Canonical <code>Q_G</code> Count</th>
+        <th class="num">Share</th>
+        <th>Exact Check Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>q₀₁ = 1</code></td>
+        <td class="num">479</td>
+        <td class="num">30.3%</td>
+        <td class="pill-good">Row sums 57 · Tr(Q) = 60 · Q² + Q − 56I = 1sᵀ</td>
+      </tr>
+      <tr>
+        <td><code>q₀₁ = 4</code></td>
+        <td class="num">751</td>
+        <td class="num">47.5%</td>
+        <td class="pill-good">Row sums 57 · Tr(Q) = 60 · Q² + Q − 56I = 1sᵀ</td>
+      </tr>
+      <tr>
+        <td><code>q₀₁ = 7</code></td>
+        <td class="num">352</td>
+        <td class="num">22.2%</td>
+        <td class="pill-good">Row sums 57 · Tr(Q) = 60 · Q² + Q − 56I = 1sᵀ</td>
+      </tr>
+      <tr>
+        <td><strong>Total</strong></td>
+        <td class="num"><strong>1,582</strong></td>
+        <td class="num"><strong>100.0%</strong></td>
+        <td class="pill-good"><strong>100% Exact Arithmetic PASS</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Theorems 1–5 &amp; Exact Verification Checks</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Theorem</th>
+        <th>Main Result</th>
+        <th>Exact Proof / Audit Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Theorem 1</strong></td>
+        <td><code>a₁(g) ≤ 500</code> (ord ≥ 3); free odd abelian <code>n ≤ 81</code> (<code>n ∈ {1, 5, 13, 25}</code>)</td>
+        <td>Rayleigh quotient on <code>1⊥</code> (<code>λ_min = −8</code>) + girth-5 Cayley degree <code>≤ 4</code></td>
+      </tr>
+      <tr>
+        <td><strong>Theorem 2</strong></td>
+        <td><code>C₁₂₅</code> &amp; <code>C₂₅ × C₅</code> eliminated (free &amp; non-free)</td>
+        <td><code>χ₁(g²⁵) ≡ 104 (mod 125)</code> impossible in <code>[−1, 44]</code>; <code>Syl₅(Aut(HoSi))</code> has exponent 5</td>
+      </tr>
+      <tr>
+        <td><strong>Theorem 3</strong></td>
+        <td><code>Aut(Γ)</code> of order 375 must be <code>Heis(F₅) ⋊ C₃</code></td>
+        <td>All 6 <code>C₅² ≤ Aut(HoSi)</code> classified (4 Type-I, 2 Type-II); <code>G₆</code> Z3 UNSAT + exhaustive</td>
+      </tr>
+      <tr>
+        <td><strong>Theorem 4</strong></td>
+        <td>1,582 canonical <code>10 × 10</code> quotient matrices <code>Q_G</code></td>
+        <td>Exact <code>Q(ζ₅)</code> Weil traces + Rank-2 Schur complement + <code>qg_375_unique.json</code> audit</td>
+      </tr>
+      <tr>
+        <td><strong>Theorem 5</strong></td>
+        <td>11 cyclic kills (12 odd orders <code>≤ 325</code>) + <code>C₅₅</code> fixes <code>C₅</code> pointwise</td>
+        <td>Ishida prime Brauer ranks + <code>a₁ ≤ 500</code> + <code>Q</code>-Galois invariance <code>(385, 55, 55)</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Assumptions, Explicit Boundary &amp; How to Challenge</h2>
+  <ul>
+    <li><strong>Inherited prerequisites:</strong> Relies on Mačaj–Širáň (2010) for solvability and <code>|Aut(Γ)| ≤ 375</code>, and Ishida (2026, <code>arXiv:2606.29183</code>) for oddness of <code>|Aut(Γ)|</code> and prime trace-rank constraints (<code>p ∈ {7, 11, 13, 19}</code>, explicitly re-checked in Check 2 of <code>verify.py</code>).</li>
+    <li><strong>Explicit boundary:</strong> This work narrows <code>|Aut(Γ)| = 375</code> to the single group <code>Heis(F₅) ⋊ C₃</code> and classifies all 1,582 free-<code>P</code> quotient matrices, but does <strong>not</strong> prove <code>|Aut(Γ)| &lt; 375</code> or settle the existence of <code>Γ</code>.</li>
+    <li><strong>Next steps to close order 375:</strong> Decide liftability of the 1,582 <code>Q_G</code> matrices to <code>8 × 8</code> Hermitian Eisenstein matrices <code>Q_ω</code> and eliminate the two remaining non-free-<code>P</code> branches <code>(50, 0)</code> and <code>(50, 50)</code>.</li>
+    <li><strong>Falsification hooks:</strong> Refuted if (a) any check in <code>verify.py</code> fails or reveals a missing case, (b) a canonical vector outside the 350 Schur-complement candidates yields a valid <code>Q_G</code>, or (c) an inherited bound in Mačaj–Širáň (2010) or Ishida (2026) is overturned.</li>
+  </ul>
+
+  <h2>5. Reproduce Locally</h2>
+  <pre><code>python3 verify.py
+# or with isolated dependencies:
+uv run --with sympy --with z3-solver python3 verify.py</code></pre>
+  <p>Runtime is ~4 seconds with exit code <code>0</code> and zero floating-point arithmetic. See <a href="https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification/blob/main/verify/verification_receipt.json"><code>verify/verification_receipt.json</code></a> and <a href="https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification/blob/main/paper/main.pdf"><code>paper/main.pdf</code></a>.</p>
+
+  <footer>
+    Author: Josh Roberts · Dual License: Apache-2.0 (code &amp; dataset) / CC-BY-4.0 (manuscript &amp; docs) · <a href="https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification">GitHub Repository</a>
+  </footer>
+</main>
+</body>
+</html>

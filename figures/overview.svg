@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Automorphism obstructions and 1,582-matrix quotient classification for the 57-regular Moore graph">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #1e293b; stroke: #334155; stroke-width: 1.2; }
+      .subcard { fill: #0f172a; stroke: #334155; stroke-width: 1; }
+      .title { fill: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 17.5px; font-weight: 700; }
+      .subtitle { fill: #94a3b8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 11.8px; }
+      .card-hdr { fill: #38bdf8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+      .label { fill: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 12.2px; font-weight: 600; }
+      .muted { fill: #94a3b8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 11px; }
+      .mono { fill: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+      .mono-sm { fill: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; }
+      .good { fill: #4ade80; font-weight: 700; }
+      .bad { fill: #f87171; font-weight: 700; }
+      .cyan { fill: #38bdf8; font-weight: 700; }
+      .violet { fill: #a78bfa; font-weight: 700; }
+      .pill-bad { fill: #450a0a; stroke: #f87171; stroke-width: 1; }
+      .pill-good { fill: #052e16; stroke: #4ade80; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="960" height="400" rx="12" />
+
+  <!-- Header -->
+  <text class="title" x="24" y="34">srg(3250, 57, 0, 1): Exact Automorphism Obstructions &amp; 1,582-Matrix Catalog</text>
+  <text class="subtitle" x="24" y="54">100% exact arithmetic (int, Fraction, Q(zeta_5), Z3) · Building on Macaj-Siran (2010, |Aut| &lt;= 375) &amp; Ishida (2026, odd order)</text>
+
+  <!-- Top-Left Card: Order 375 Uniqueness -->
+  <rect class="card" x="24" y="72" width="446" height="154" rx="10" />
+  <text class="card-hdr" x="40" y="95">Theorem 3 · Order 375 Uniqueness (6 / 7 Eliminated)</text>
+
+  <!-- Row 1: 5 Direct Products -->
+  <rect class="subcard" x="40" y="108" width="414" height="32" rx="6" />
+  <text class="label" x="52" y="128">5x Direct Products P x C3</text>
+  <text class="muted" x="224" y="128">|C_G(c)| | 15 (Petersen)</text>
+  <rect class="pill-bad" x="366" y="114" width="78" height="20" rx="4" />
+  <text class="muted bad" x="405" y="128" text-anchor="middle">KILLED</text>
+
+  <!-- Row 2: G6 -->
+  <rect class="subcard" x="40" y="146" width="414" height="32" rx="6" />
+  <text class="label" x="52" y="166">G6 = (C5^2 : C3) x C5</text>
+  <text class="muted" x="224" y="166">5 subcases / Z3 UNSAT</text>
+  <rect class="pill-bad" x="366" y="152" width="78" height="20" rx="4" />
+  <text class="muted bad" x="405" y="166" text-anchor="middle">KILLED</text>
+
+  <!-- Row 3: G7 -->
+  <rect class="subcard" x="40" y="184" width="414" height="32" rx="6" />
+  <text class="label" x="52" y="204">G7 = Heis(F5) : C3</text>
+  <text class="muted" x="224" y="204">2x125 + 8x375 orbits</text>
+  <rect class="pill-good" x="366" y="190" width="78" height="20" rx="4" />
+  <text class="muted good" x="405" y="204" text-anchor="middle">UNIQUE</text>
+
+  <!-- Top-Right Card: 1,582 Quotient Matrices -->
+  <rect class="card" x="490" y="72" width="446" height="154" rx="10" />
+  <text class="card-hdr" x="506" y="95">Theorem 4 · 1,582 Canonical 10x10 Q_G Matrices</text>
+
+  <!-- Bar 1: q01 = 1 -->
+  <text class="mono" x="506" y="126">q01 = 1</text>
+  <rect x="572" y="113" width="210" height="18" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <rect x="572" y="113" width="134" height="18" rx="4" fill="#38bdf8" />
+  <text class="mono cyan" x="794" y="126">479 (30.3%)</text>
+
+  <!-- Bar 2: q01 = 4 -->
+  <text class="mono" x="506" y="156">q01 = 4</text>
+  <rect x="572" y="143" width="210" height="18" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <rect x="572" y="143" width="210" height="18" rx="4" fill="#a78bfa" />
+  <text class="mono violet" x="794" y="156">751 (47.5%)</text>
+
+  <!-- Bar 3: q01 = 7 -->
+  <text class="mono" x="506" y="186">q01 = 7</text>
+  <rect x="572" y="173" width="210" height="18" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <rect x="572" y="173" width="98" height="18" rx="4" fill="#4ade80" />
+  <text class="mono good" x="794" y="186">352 (22.2%)</text>
+
+  <text class="muted" x="506" y="213">350 Schur vectors -&gt; 3,513 raw -&gt; 1,582 unique · Tr(Q_G)=60 · Q^2+Q-56I=1s^T</text>
+
+  <!-- Bottom-Left Card: Theorems 1 & 2 -->
+  <rect class="card" x="24" y="242" width="446" height="136" rx="10" />
+  <text class="card-hdr" x="40" y="265">Theorems 1 &amp; 2 · Spectral &amp; Order-125 Obstructions</text>
+
+  <rect class="subcard" x="40" y="278" width="208" height="40" rx="6" />
+  <text class="muted" x="50" y="294">Rayleigh Bound (m &gt;= 3)</text>
+  <text class="mono cyan" x="50" y="310">a1(g) &lt;= 500, chi1 in [-1,44]</text>
+
+  <rect class="subcard" x="256" y="278" width="198" height="40" rx="6" />
+  <text class="muted" x="266" y="294">Free Odd Abelian (n &lt;= 81)</text>
+  <text class="mono good" x="266" y="310">n in {1, 5, 13, 25}</text>
+
+  <rect class="subcard" x="40" y="326" width="414" height="40" rx="6" />
+  <text class="label" x="52" y="344">C125 &amp; C25 x C5 Unconditionally Eliminated</text>
+  <text class="muted" x="52" y="359">Free &amp; non-free: 104 mod 125 impossible; Syl5(Aut(HoSi)) exp 5</text>
+
+  <!-- Bottom-Right Card: Theorem 5 -->
+  <rect class="card" x="490" y="242" width="446" height="136" rx="10" />
+  <text class="card-hdr" x="506" y="265">Theorem 5 · 11 Cyclic Kills &amp; C55 Rigidity</text>
+
+  <rect class="subcard" x="506" y="278" width="414" height="42" rx="6" />
+  <text class="muted" x="518" y="294">11 Eliminated Cyclic Groups (12 composite odd orders &lt;= 325 ruled out)</text>
+  <text class="mono-sm bad" x="518" y="311">C33  C39  C57  C65  C77  C91  C95  C133  C143  C209  C247</text>
+
+  <rect class="subcard" x="506" y="326" width="414" height="40" rx="6" />
+  <text class="label" x="518" y="344">C55 = C5 x C11 Rigid Fixed-Pentagon Theorem</text>
+  <text class="muted" x="518" y="359">Must fix C5 pointwise: (a1(x), a1(y), a1(xy)) = (385, 55, 55)</text>
+</svg>
